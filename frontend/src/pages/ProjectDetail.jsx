@@ -93,7 +93,19 @@ export default function ProjectDetail() {
         }
     };
 
-    ////
+    //deletion
+    const handleDeleteTask = async (taskId) => {
+
+        try {
+            await axios.delete(`${API}/${id}/tasks/${taskId}`, {
+                headers: { Authorization: `Bearer ${user.token}` },
+            });
+
+            setTasks(tasks.filter((t) => t._id !== taskId));
+        } catch (err) {
+            setError(err.response?.data?.message || 'Failed to delete task');
+        }
+    };
 
     if (loading) return <p>Loading...</p>;
     if (error) return <p style={{ color: 'red' }}>{error}</p>;
@@ -107,12 +119,39 @@ export default function ProjectDetail() {
 
             {tasks.length === 0 && <p>No tasks yet.</p>}
 
+            <form onSubmit={handleAddTask} style={{ marginBottom: '1rem' }}>
+                <input
+                    placeholder="Task title"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    required
+                />
+                <input
+                    placeholder="Description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                />
+                <button type="submit">Add Task</button>
+            </form>
+
             <ul>
                 {tasks.map((t) => (
-                    <li key={t._id}>
-                        <strong>{t.title}</strong> — {t.status}
+                    <li key={t._id} style={{ marginBottom: '0.5rem' }}>
+                        <strong>{t.title}</strong> —{' '}
+                        <select
+                            value={t.status}
+                            onChange={(e) => handleStatusChange(t._id, e.target.value)}
+                        >
+                            <option>To Do</option>
+                            <option>In Progress</option>
+                            <option>Done</option>
+                        </select>
+                        <button onClick={() => handleDeleteTask(t._id)} style={{ marginLeft: '0.5rem' }}>
+                            Delete
+                        </button>
                     </li>
                 ))}
+
             </ul>
         </div>
     );
