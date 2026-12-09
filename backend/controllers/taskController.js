@@ -21,3 +21,33 @@ export const getTasks = async (req, res) => {
     res.json(tasks);
 };
 
+//adds a task in the queue
+
+export const createTask = async (req, res) => {
+
+    const project = await ownsProject(req.params.projectId, req.user._id);
+
+    //our gate
+    if (!project) {
+        return res.status(404).json({ message: 'Project not found' });
+    }
+
+    //available fields
+    const { title, description, status } = req.body;
+
+    //title required
+    if (!title) {
+        return res.status(400).json({ message: 'Title is required' });
+    }
+
+    const task = await Task.create({
+        title,
+        description,
+        status,
+        project: project._id,
+        owner: req.user._id,
+    });
+
+    res.status(201).json(task);
+};
+
