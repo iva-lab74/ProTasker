@@ -51,3 +51,27 @@ export const createTask = async (req, res) => {
     res.status(201).json(task);
 };
 
+//edit a task 
+export const updateTask = async (req, res) => {
+
+    const project = await ownsProject(req.params.projectId, req.user._id);
+
+    if (!project) {
+        return res.status(404).json({ message: 'Project not found' });
+    }
+
+    const task = await Task.findOne({ _id: req.params.taskId, project: project._id });
+
+    if (!task) {
+        return res.status(404).json({ message: 'Task not found' });
+    }
+
+    task.title = req.body.title ?? task.title;
+    task.description = req.body.description ?? task.description;
+    task.status = req.body.status ?? task.status;
+
+    const updated = await task.save();
+
+    res.json(updated); 
+};
+
