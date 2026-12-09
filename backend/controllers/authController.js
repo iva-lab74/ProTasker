@@ -1,10 +1,10 @@
-const User = require('../models/User');
-const jwt = require('jsonwebtoken');
+import User from '../models/User';
+import jwt from 'jsonwebtoken';
 const signToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
 };
 
-exports.register = async (req, res) => {
+export const register = async (req, res) => {
     const { name, email, password } = req.body;
     if (!name || !email || !password) return res.status(400).json({ message: 'Required fields' });
     const exists = await User.findOne({ email });
@@ -16,7 +16,7 @@ exports.register = async (req, res) => {
 
 };
 
-exports.login = async (req, res) => {
+export const login = async (req, res) => {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
     if (!user) return res.status(401).json({ message: 'Invalid credentials' });
@@ -26,3 +26,4 @@ exports.login = async (req, res) => {
     const token = signToken(user._id);
     res.json({ token, user: { id: user._id, name: user.name, email: user.email } });
 };
+
