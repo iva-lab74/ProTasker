@@ -6,4 +6,16 @@ export const getProjects = async (req, res) => {
     res.json(projects);
 };
 
+export const getProject = async (req, res) => {
+    //strict conditions
+    const project = await Project.findOne({ _id: req.params.id, owner: req.user._id });
+
+    //not shown
+    if (!project) {
+        return res.status(404).json({ message: 'Project not found' });
+    }
+
+    //sends the project
+    res.json(project);
+};
 
