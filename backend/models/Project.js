@@ -9,7 +9,7 @@ const projectSchema = new mongoose.Schema({
 
     description: {
         type: String,
-        default: ''
+        
     },
     owner: {
         type: mongoose.Schema.Types.ObjectId,
