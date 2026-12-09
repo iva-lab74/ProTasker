@@ -17,6 +17,13 @@ export default function ProjectDetail() {
     const [project, setProject] = useState(null);
     const [tasks, setTasks] = useState([]);
 
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    //fields for tasks
+    const [title, setTitle] = useState('');
+    const [description, setDescription] = useState('');
+
     useEffect(() => {
 
         if (!user) {
@@ -48,6 +55,45 @@ export default function ProjectDetail() {
         //re-run
         load();
     }, [id, user, navigate]);
+
+    //no reloading 
+    const handleAddTask = async (e) => {
+
+        e.preventDefault();
+
+        try {
+            const res = await axios.post(
+                `${API}/${id}/tasks`,
+                { title, description },
+                { headers: { Authorization: `Bearer ${user.token}` } }
+            );
+
+            //append new task
+            setTasks([...tasks, res.data]);
+            setTitle('');
+            setDescription('');
+        } catch (err) {
+            setError(err.response?.data?.message || 'Failed to add task');
+        }
+    };
+
+    const handleStatusChange = async (taskId, newStatus) => {
+
+        try {
+            const res = await axios.put(
+                `${API}/${id}/tasks/${taskId}`,
+                { status: newStatus },
+                { headers: { Authorization: `Bearer ${user.token}` } }
+            );
+
+            setTasks(tasks.map((t) => (t._id === taskId ? res.data : t)));
+
+        } catch (err) {
+            setError(err.response?.data?.message || 'Failed to update task');
+        }
+    };
+
+    ////
 
     if (loading) return <p>Loading...</p>;
     if (error) return <p style={{ color: 'red' }}>{error}</p>;
