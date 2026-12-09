@@ -23,19 +23,37 @@ export const getProject = async (req, res) => {
 //creating a project 
 export const createProject = async (req, res) => {
 
-//main aspects of the project
-const { name, description } = req.body;
+    //main aspects of the project
+    const { name, description } = req.body;
 
-if (!name) {
-    return res.status(400).json({ message: 'Name is required' });
-}
+    if (!name) {
+        return res.status(400).json({ message: 'Name is required' });
+    }
 
-//owner is set by the token
-const project = await Project.create({
-    name,
-    description,
-    owner: req.user._id,
-});
+    //owner is set by the token
+    const project = await Project.create({
+        name,
+        description,
+        owner: req.user._id,
+    });
 
-res.status(201).json(project);
+    res.status(201).json(project);
+};
+
+//editing a existing project 
+export const updateProject = async (req, res) => {
+    //ownership check
+    const project = await Project.findOne({ _id: req.params.id, owner: req.user._id });
+    //404 if not found
+    if (!project) {
+        return res.status(404).json({ message: 'Project not found' });
+    }
+
+    project.name = req.body.name ?? project.name;
+
+    //save the updates 
+    const updated = await project.save();
+
+    res.json(updated);
+
 };
