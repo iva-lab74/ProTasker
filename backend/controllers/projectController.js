@@ -57,3 +57,16 @@ export const updateProject = async (req, res) => {
     res.json(updated);
 
 };
+
+//deleting
+export const deleteProject = async (req, res) => {
+
+    //delete if owner is the owner 
+    const project = await Project.findOneAndDelete({ _id: req.params.id, owner: req.user._id });
+
+    if (!project) {
+        return res.status(404).json({ message: 'Project not found' });
+    }
+
+    res.json({ message: 'Project deleted!' });
+};
