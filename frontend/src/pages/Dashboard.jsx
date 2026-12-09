@@ -16,6 +16,8 @@ export default function Dashboard() {
     const [projects, setProjects] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [name, setName] = useState('');
+    const [description, setDescription] = useState('');
 
     //fetch when page starts
     useEffect(() => {
@@ -43,12 +45,43 @@ export default function Dashboard() {
         fetchProjects();
     }, [user, navigate]);
 
+    const handleCreate = async (e) => {
+        e.preventDefault();
+
+        try {
+            const res = await axios.post(API, { name, description }, {
+                headers: { Authorization: `Bearer ${user.token}` },
+            });
+
+            setProjects([...projects, res.data]);
+            setName('');
+            setDescription('');
+        } catch (err) {
+            setError(err.response?.data?.message || 'Failed to create project');
+        }
+    };
+
     //loading message
     if (loading) return <p>Loading...</p>;
 
     return (
         <div style={{ maxWidth: 700, margin: '2rem auto' }}>
             <h2>Your Projects</h2>
+
+            <form onSubmit={handleCreate} style={{ marginBottom: '1rem' }}>
+                <input
+                    placeholder="Project name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    required
+                />
+                <input
+                    placeholder="Description"
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                />
+                <button type="submit">Add Project</button>
+            </form>
 
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
