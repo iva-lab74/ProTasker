@@ -8,7 +8,7 @@ import projectRoutes from './routes/projectRoutes.js';
 //where our app lives
 const app = express();
 
-app.use(cors());
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 
