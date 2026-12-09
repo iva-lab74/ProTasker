@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import { authAPI as API } from '../api/config.js';
 
 //api calls
 import axios from 'axios';
@@ -6,8 +7,7 @@ import axios from 'axios';
 //container
 const AuthContext = createContext();
 
-//my api 
-const API = 'http://localhost:5000/api/auth';
+
 
 //complete auth logic
 export function AuthProvider({ children }) {

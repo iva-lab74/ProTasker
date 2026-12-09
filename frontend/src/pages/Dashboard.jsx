@@ -3,8 +3,9 @@ import { Link, useNavigate } from 'react-router-dom';
 //api call
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext.jsx';
+import { projectsAPI as API } from '../api/config.js';
 
-const API = 'http://localhost:5000/api/projects';
+
 
 //dashboard component
 export default function Dashboard() {

@@ -2,9 +2,8 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext.jsx';
+import { projectsAPI as API } from '../api/config.js';
 
-//api
-const API = 'http://localhost:5000/api/projects';
 
 export default function ProjectDetail() {
     //needed proj id
