@@ -53,9 +53,11 @@ export default function Dashboard() {
                 headers: { Authorization: `Bearer ${user.token}` },
             });
 
+            //add without refetching
             setProjects([...projects, res.data]);
             setName('');
             setDescription('');
+
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to create project');
         }
